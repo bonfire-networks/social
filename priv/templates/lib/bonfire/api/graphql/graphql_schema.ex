@@ -89,6 +89,12 @@ if Application.compile_env(:bonfire_api_graphql, :modularity) != :disabled do
 
       import_types(Bonfire.API.GraphQL.CommonSchema)
 
+      # ValueFlows' connections follow vf-graphql's `PageInfo`, which has `totalCount` and `pageLimit` besides the fields of Relay's `PageInfo`. Relay connections elsewhere leave them null.
+      extend object :page_info do
+        field(:total_count, :integer)
+        field(:page_limit, :integer)
+      end
+
       # Extension Modules
       import_types(Bonfire.Me.API.GraphQL)
       import_types(Bonfire.Social.API.GraphQL)
@@ -472,6 +478,12 @@ if Application.compile_env(:bonfire_api_graphql, :modularity) != :disabled do
       import_types(Bonfire.API.GraphQL.Cursor)
 
       import_types(Bonfire.API.GraphQL.CommonSchema)
+
+      # ValueFlows' connections follow vf-graphql's `PageInfo`, which has `totalCount` and `pageLimit` besides the fields of Relay's `PageInfo`. Relay connections elsewhere leave them null.
+      extend object :page_info do
+        field(:total_count, :integer)
+        field(:page_limit, :integer)
+      end
 
       # Extension Modules
       import_types(Bonfire.Me.API.GraphQL)
